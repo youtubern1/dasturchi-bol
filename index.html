@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dasturchi Bo'l — Dasturlashga eng oson start</title>
+    <meta name="description" content="Yangi boshlovchilar uchun dasturlashni oson va qiziqarli o'rganish sayti." />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Animated aurora background layer -->
+    <div class="aurora" aria-hidden="true"></div>
+    <!-- Scroll progress bar -->
+    <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+    <!-- Login overlay -->
+    <div id="loginOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <div class="overlay-card">
+        <h3 id="loginTitle">Kirish</h3>
+        <p class="muted">Email, parol va ismingizni kiriting. Kirishsiz sayt ishlamaydi.</p>
+        <form id="loginForm" class="login-form">
+          <input id="loginEmail" type="email" placeholder="Email (masalan: ali@example.com)" required />
+          <input id="loginPassword" type="password" placeholder="Parol (kamida 6 belgi)" minlength="6" required />
+          <input id="loginName" type="text" placeholder="Ismingiz (masalan: Ali)" required />
+          <div id="loginError" class="muted" aria-live="polite"></div>
+          <button type="submit" class="btn primary">Kirish</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Greeting toast -->
+    <div id="greetToast" class="toast hidden" role="status" aria-live="polite">Salom dasturchi! 👋</div>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="logo" href="#home">Dasturchi Bo'l</a>
+        <nav class="nav-links" id="navLinks">
+          <a href="#home">Bosh sahifa</a>
+          <a href="#why">Nega dasturlash?</a>
+          <a href="#roadmap">Yo'l xarita</a>
+          <a href="#playground">Kod maydoni</a>
+          <a href="#quiz">Mini-quiz</a>
+        </nav>
+        <div class="actions">
+          <button id="themeToggle" class="btn ghost" aria-label="Tema almashtirish">🌙</button>
+          <button id="menuToggle" class="btn ghost mobile-only" aria-label="Menyu">☰</button>
+          <button id="logoutBtn" class="btn" title="Chiqish">Chiqish</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <h1>Dasturlashni bugun boshlang</h1>
+            <p>Oddiy tushuntirish, amaliy misollar va interaktiv mashqlar. HTML, CSS va JavaScript bilan birinchi qadamingizni qo'ying.</p>
+            <div class="cta">
+              <a href="#roadmap" class="btn primary">Yo'l xaritani ko'rish</a>
+              <a href="#playground" class="btn">Darhol kod yozish</a>
+            </div>
+          </div>
+          <div class="hero-card">
+            <pre><code>// JavaScript misol
+function salom(ism) {
+  return `Salom, ${ism}!`;
+}
+
+console.log(salom('Dunyo'));
+</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final Assignment (unlocks after HTML+CSS+JS complete) -->
+      <section id="assignment" class="section hidden" aria-labelledby="assignTitle">
+        <div class="container">
+          <div class="lesson-header">
+            <h2 id="assignTitle">Yakuniy vazifa: Mini Landing</h2>
+            <span id="assignStatus" class="muted">HTML+CSS+JS tugagach ochiladi</span>
+          </div>
+          <div class="card" style="margin-bottom: .8rem;">
+            <p><strong>Topshiriq:</strong> Bitta kichik landing sahifa yarating. Talablar:</p>
+            <ul>
+              <li><strong>HTML:</strong> kamida bitta <code>h1</code> va kamida bitta <code>p</code>, hamda <code>id="action"</code> bo'lgan tugma.</li>
+              <li><strong>CSS:</strong> sahifaga fon rangi yoki gradient bering, tugmaga <code>.btn</code> uslubi yozing.</li>
+              <li><strong>JS:</strong> <code>#action</code> tugmasi bosilganda sahifada ko'rinadigan o'zgarish qilsin (matn al-mashishi yoki alert/log).</li>
+            </ul>
+          </div>
+          <div class="playground">
+            <textarea id="assHtml" placeholder="<!-- HTML -->\n&lt;h1&gt;Mening landing sahifam&lt;/h1&gt;\n&lt;p&gt;Salom, dunyo!&lt;/p&gt;\n&lt;button id=\"action\" class=\"btn\"&gt;Bos&lt;/button&gt;"></textarea>
+            <textarea id="assCss" placeholder="/* CSS */\nbody { background: #0ea5e9; color: #fff; font-family: Inter, sans-serif; }\n.btn { background: #111827; color:#fff; padding:.6rem 1rem; border-radius:10px; }"></textarea>
+            <textarea id="assJs" placeholder="// JS\ndocument.getElementById('action')?.addEventListener('click', ()=>{\n  const p = document.querySelector('p');\n  if (p) p.textContent = 'Ajoyib! Tugma ishladi.';\n  console.log('success');\n});"></textarea>
+            <div class="playground-actions">
+              <button class="btn" id="assRun">Ko'rish ▶</button>
+              <button class="btn primary" id="assValidate">Tekshirish ✓</button>
+            </div>
+            <div class="output" id="assResult" aria-live="polite"></div>
+            <iframe id="assFrame" title="Assignment Preview" style="display:none;"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- Languages section -->
+      <section id="languages" class="section">
+        <div class="container">
+          <h2>Dasturlash tillari</h2>
+          <div class="lang-grid">
+            <button class="lang-card" data-lang="html">
+              <span class="lang">HTML</span>
+              <span class="desc">Tuzilma va semantika</span>
+            </button>
+            <button class="lang-card" data-lang="css">
+              <span class="lang">CSS</span>
+              <span class="desc">Dizayn va uslublar</span>
+            </button>
+            <button class="lang-card locked" data-lang="js" aria-disabled="true" title="HTML va CSS tugagach ochiladi">
+              <span class="lang">JavaScript</span>
+              <span class="desc">Interaktivlik</span>
+              <span class="lock">🔒</span>
+            </button>
+            <button class="lang-card locked" data-lang="cpp" aria-disabled="true" title="HTML va CSS tugagach ochiladi">
+              <span class="lang">C++</span>
+              <span class="desc">Kuchli tizim tili</span>
+              <span class="lock">🔒</span>
+            </button>
+            <button class="lang-card locked" data-lang="python" aria-disabled="true" title="HTML va CSS tugagach ochiladi">
+              <span class="lang">Python</span>
+              <span class="desc">Soddalik va kuch</span>
+              <span class="lock">🔒</span>
+            </button>
+            <button class="lang-card locked" data-lang="java" aria-disabled="true" title="HTML va CSS tugagach ochiladi">
+              <span class="lang">Java</span>
+              <span class="desc">Keng ekotizim</span>
+              <span class="lock">🔒</span>
+            </button>
+          </div>
+          <small class="muted">Hozircha to'liq darslar HTML bo'yicha. Boshqalar tez orada qo'shiladi.</small>
+        </div>
+      </section>
+
+      <!-- Lesson container -->
+      <section id="lesson" class="section hidden" aria-labelledby="lessonTitle">
+        <div class="container">
+          <div class="lesson-header">
+            <h2 id="lessonTitle">Dars</h2>
+            <span id="lessonProgress" class="muted"></span>
+          </div>
+          <div id="lessonBody" class="lesson-body card"></div>
+          <div class="lesson-actions">
+            <button id="askQuestion" class="btn primary">Savol</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="why" class="section">
+        <div class="container grid-3">
+          <div class="card">
+            <h3>Qiziqarli</h3>
+            <p>Dasturlash — muammolarni yechish san'ati. O'zingizning g'oyalaringizni hayotga tatbiq eting.</p>
+          </div>
+          <div class="card">
+            <h3>Talab yuqori</h3>
+            <p>IT sohasida kuchli mutaxassislarga ehtiyoj doim bor. Kompetensiya — eng yaxshi sarmoya.</p>
+          </div>
+          <div class="card">
+            <h3>Erkinlik</h3>
+            <p>Masofaviy ish, freelans va startaplar — dasturlash sizga keng imkoniyatlar eshigini ochadi.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="roadmap" class="section">
+        <div class="container">
+          <h2>Yo'l xarita: 0 dan boshlash</h2>
+          <div class="roadmap">
+            <div class="step">
+              <h4>1. HTML</h4>
+              <p>Veb sahifaning tuzilishi. Teglar, matn, rasm, havola, ro'yxatlar.</p>
+              <pre><code>&lt;h1&gt;Sarlavha&lt;/h1&gt;
+&lt;p&gt;Bu birinchi matnim.&lt;/p&gt;</code></pre>
+            </div>
+            <div class="step">
+              <h4>2. CSS</h4>
+              <p>Ko'rinish va dizayn. Ranglar, shriftlar, joylashuv, responsivlik.</p>
+              <pre><code>h1 { color: #2563eb; }
+p { line-height: 1.6; }</code></pre>
+            </div>
+            <div class="step">
+              <h4>3. JavaScript</h4>
+              <p>Interaktivlik. Hodisalar, funksiyalar, DOM bilan ishlash.</p>
+              <pre><code>document.querySelector('h1')
+  .addEventListener('click', () => alert('Salom!'));</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="playground" class="section">
+        <div class="container">
+          <h2>Kod maydoni (JS)</h2>
+          <p>Quyida o'z kodingizni yozib, natijani ko'rishingiz mumkin. Masalan: <code>console.log('Salom')</code></p>
+          <div class="playground">
+            <textarea id="codeInput" spellcheck="false">// Natija panelida ko'rish uchun console.log dan foydalaning
+console.log('Salom, OsonStart!');
+
+function kvadrat(n) { return n * n; }
+console.log('5 ning kvadrati:', kvadrat(5));
+            </textarea>
+            <div class="playground-actions">
+              <button class="btn primary" id="runCode">Ishga tushirish ▶</button>
+              <button class="btn" id="clearOutput">Tozalash</button>
+            </div>
+            <div class="output" id="output" aria-live="polite"></div>
+          </div>
+          <small class="muted">Eslatma: Kod sandboxda ishlaydi va faqat JavaScript bajariladi.</small>
+        </div>
+      </section>
+
+      <section id="quiz" class="section">
+        <div class="container">
+          <h2>Mini-quiz: Bilimingizni tekshiring</h2>
+          <form id="quizForm" class="quiz">
+            <div class="q">
+              <p><strong>1)</strong> HTML nima?</p>
+              <label><input type="radio" name="q1" value="a" /> Veb sahifaga interaktivlik qo'shuvchi til</label>
+              <label><input type="radio" name="q1" value="b" /> Veb sahifa tuzilmasini belgilovchi belgilash tili</label>
+              <label><input type="radio" name="q1" value="c" /> Ma'lumotlar bazasini boshqarish tizimi</label>
+            </div>
+            <div class="q">
+              <p><strong>2)</strong> CSS asosan nimaga javob beradi?</p>
+              <label><input type="radio" name="q2" value="a" /> Ma'lumotlarni saqlash</label>
+              <label><input type="radio" name="q2" value="b" /> Dizayn va ko'rinish</label>
+              <label><input type="radio" name="q2" value="c" /> Server logikasini yozish</label>
+            </div>
+            <div class="q">
+              <p><strong>3)</strong> JavaScript nima qiladi?</p>
+              <label><input type="radio" name="q3" value="a" /> Sahifani bezatadi</label>
+              <label><input type="radio" name="q3" value="b" /> Sahifa tuzilmasini belgilaydi</label>
+              <label><input type="radio" name="q3" value="c" /> Sahifaga interaktivlik qo'shadi</label>
+            </div>
+            <div class="quiz-actions">
+              <button type="submit" class="btn primary">Natijani ko'rish</button>
+              <button type="button" id="resetQuiz" class="btn">Qayta boshlash</button>
+            </div>
+          </form>
+          <div id="quizResult" class="quiz-result" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Question modal -->
+    <div id="questionModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="questionTitle">
+      <div class="modal-card">
+        <h3 id="questionTitle">Savol</h3>
+        <p id="questionText"></p>
+        <form id="questionForm" class="question-form">
+          <input id="answerInput" type="text" placeholder="Javobingizni kiriting" required />
+          <div class="modal-actions">
+            <button type="submit" class="btn primary">Tekshirish</button>
+            <button type="button" id="closeQuestion" class="btn">Yopish</button>
+          </div>
+        </form>
+        <div id="questionFeedback" class="muted"></div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> Dasturchi Bo'l — Yangi boshlovchilar uchun dasturlash.</p>
+        <div class="footer-links">
+          <a href="#home">Yuqoriga ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to top floating button -->
+    <button id="backToTop" class="fab hidden" aria-label="Yuqoriga qaytish">↑</button>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
